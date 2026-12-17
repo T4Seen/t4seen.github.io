@@ -1,0 +1,165 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ta-seen's Logs</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#c9c0a6;--screen:#f1ecda;--ink:#28251d;--accent:#1d5b84;--bar:#ded5bb;color-scheme:light}
+:root[data-theme="dark"]{--desk:#120e08;--screen:#1f180c;--ink:#ffc96b;--accent:#8ed6c9;--bar:#33270f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--desk);color:var(--ink);font:15px/1.7 "IBM Plex Mono",monospace}
+.window{max-width:760px;margin:0 auto;background:var(--screen);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.titlebar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;background:var(--bar);border-bottom:2px solid var(--ink)}
+main,header,footer{padding:0 20px}
+h1,h2,summary strong{font-family:VT323,monospace;font-weight:400;line-height:1.1}
+h1{font-size:clamp(2.6rem,10vw,4rem);margin:20px 0 0}
+h2{font-size:2rem;margin:24px 0 8px}
+h1::after{content:"█";animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){h1::after{animation:none}}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+a{color:var(--accent)}
+button,nav a,input{font:inherit;color:var(--ink);background:var(--screen);border:2px solid var(--ink);padding:4px 10px;text-decoration:none}
+button,nav a{cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:none}
+nav a[aria-current],button[aria-pressed="true"]{background:var(--ink);color:var(--screen)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input[type=text],input[type=search]{width:100%}
+details{border-bottom:2px dashed var(--ink);padding:10px 0}
+summary{cursor:pointer}
+summary strong{font-size:1.6rem}
+small{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.box{border:2px solid var(--ink);padding:12px}
+.box h3{margin:0}
+.pic{aspect-ratio:4/3;display:grid;place-items:center;background:var(--bar);width:100%;object-fit:cover}
+li{display:flex;gap:10px;align-items:center;padding:4px 0}
+li span{flex:1;overflow-wrap:anywhere}
+.done{text-decoration:line-through;opacity:.6}
+ul{padding:0}
+footer{padding-top:24px;padding-bottom:16px}
+img{max-width:100%;height:auto}
+pre{overflow-x:auto;border:2px solid var(--ink);padding:10px}
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="titlebar"><span>C:\TASEEN\LOGS</span><button id="theme">Dark mode</button></div>
+  <header>
+    <h1>Ta-seen's Logs</h1>
+    <p>Thoughts, hobbies and nerdy experiments. No algorithm, just me.</p>
+    <nav>
+      <a href="#home">Home</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#todo">To-do</a><a href="#about">About</a>
+    </nav>
+  </header>
+  <main id="view"></main>
+  <footer><small>Running on coffee-free, student-grade hardware.</small></footer>
+</div>
+
+<script>
+// Posts come from the _posts folder
+const POSTS = [{% for p in site.posts %}
+  { title: {{ p.title | jsonify | replace: '</', '<\/' }}, date: "{{ p.date | date: '%Y-%m-%d' }}",
+    tags: {{ p.tags | jsonify | replace: '</', '<\/' }}, body: {{ p.content | jsonify | replace: '</', '<\/' }} },{% endfor %}
+];
+const PROJECTS = [
+  { name:"This website", about:"A retro log built with plain HTML, CSS and JavaScript." },
+  { name:"Mystery machine", about:"Placeholder for your next engineering build." }
+];
+// Gallery photos come from images/gallery
+const GALLERY = [{% for f in site.static_files %}{% if f.path contains '/images/gallery/' %}{% assign ext = f.extname | downcase %}{% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.gif' or ext == '.webp' %}
+  { caption: {{ f.basename | replace: '-', ' ' | jsonify }}, src: {{ f.path | relative_url | url_encode | replace: '%2F', '/' | replace: '+', '%20' | jsonify }} },{% endif %}{% endif %}{% endfor %}
+];
+const ABOUT = `<p>Hi, I'm Ta-seen. I like engineering, code and writing down ideas before they escape.</p>
+<p>This is my quiet corner of the internet: part journal, part workshop, part bad jokes.</p>`;
+/* ========= END OF CONTENT ========= */
+
+const view = document.getElementById("view");
+const $ = id => document.getElementById(id);
+const load = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+// Theme
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  $("theme").textContent = t === "dark" ? "Light mode" : "Dark mode";
+}
+setTheme(load("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("theme").onclick = () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(t); save("theme", t);
+};
+
+// Home: search + tag filter
+let tag = "all";
+function home(){
+  const tags = ["all", ...new Set(POSTS.flatMap(p => p.tags))];
+  view.innerHTML = `<input id="search" type="search" placeholder="Search the logs..." aria-label="Search posts">
+    <nav>${tags.map(t => `<button data-tag="${t}" aria-pressed="${t===tag}">${t}</button>`).join("")}</nav>
+    <div id="posts"></div>`;
+  const list = () => {
+    const q = $("search").value.toLowerCase();
+    const found = POSTS.filter(p => (tag==="all" || p.tags.includes(tag)) &&
+      (p.title + p.body.replace(/<[^>]*>/g,"") + p.tags.join(" ")).toLowerCase().includes(q));
+    $("posts").innerHTML = found.map(p => `<details><summary><strong>${p.title}</strong>
+      <small>${p.date}, filed under ${p.tags.join(", ")}</small></summary>${p.body}</details>`).join("")
+      || "<p>No logs found. Try another word or pick “all”.</p>";
+  };
+  $("search").oninput = list;
+  view.querySelectorAll("[data-tag]").forEach(b => b.onclick = () => {
+    tag = b.dataset.tag;
+    view.querySelectorAll("[data-tag]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    list();
+  });
+  list();
+}
+
+// To-do: saved only in this browser, never uploaded
+let todos = load("todos", []);
+function todo(){
+  view.innerHTML = `<h2>To-do</h2><p>Saved only in this browser. Visitors see their own empty list.</p>
+    <form id="add"><input id="task" type="text" placeholder="Type a task and press Enter" aria-label="New task"></form><ul id="list"></ul>`;
+  const draw = () => {
+    $("list").replaceChildren(...todos.map((t, i) => {
+      const li = document.createElement("li");
+      const box = Object.assign(document.createElement("input"), {type:"checkbox", checked:t.done});
+      box.onchange = () => { t.done = box.checked; save("todos", todos); draw(); };
+      const text = Object.assign(document.createElement("span"), {textContent:t.text, className:t.done ? "done" : ""});
+      const del = Object.assign(document.createElement("button"), {textContent:"Delete"});
+      del.onclick = () => { todos.splice(i, 1); save("todos", todos); draw(); };
+      li.append(box, text, del);
+      return li;
+    }));
+  };
+  $("add").onsubmit = e => {
+    e.preventDefault();
+    const text = $("task").value.trim();
+    if (!text) return;
+    todos.push({text, done:false}); save("todos", todos); $("task").value = ""; draw();
+  };
+  draw();
+}
+
+const pages = {
+  home, todo,
+  projects: () => view.innerHTML = `<h2>Projects</h2><div class="grid">${PROJECTS.map(p => `<div class="box"><h3>${p.name}</h3><p>${p.about}</p></div>`).join("")}</div>`,
+  gallery: () => view.innerHTML = `<h2>Gallery</h2><div class="grid">${GALLERY.map(g => `<figure class="box" style="margin:0"><img class="pic" src="${g.src}" alt="${g.caption}"><figcaption>${g.caption}</figcaption></figure>`).join("") || "<p>No photos yet. Upload some to images/gallery.</p>"}</div>`,
+  about: () => view.innerHTML = `<h2>About me</h2>${ABOUT}`
+};
+
+function route(){
+  const name = location.hash.slice(1);
+  const page = Object.hasOwn(pages, name) ? name : "home";
+  pages[page]();
+  document.querySelectorAll("header nav a").forEach(a =>
+    a.hash === "#" + page ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
