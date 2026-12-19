@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ta-seen's Logs</title>
+<title>Ta-Seen's Logs</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--desk:#c9c0a6;--screen:#f1ecda;--ink:#28251d;--accent:#1d5b84;--bar:#ded5bb;color-scheme:light}
@@ -50,10 +50,10 @@ pre{overflow-x:auto;border:2px solid var(--ink);padding:10px}
 <div class="window">
   <div class="titlebar"><span>C:\TASEEN\LOGS</span><button id="theme">Dark mode</button></div>
   <header>
-    <h1>Ta-seen's Logs</h1>
-    <p>Thoughts, hobbies and nerdy experiments. No algorithm, just me.</p>
+    <h1>Ta-Seen's Logs</h1>
+    <p>Thoughts, hobbies and experiments. No algorithm, just me.</p>
     <nav>
-      <a href="#home">Home</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#todo">To-do</a><a href="#about">About</a>
+      <a href="#home">Home</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#todo">To-do</a><a href="#about">About</a><a href="https://app.pagescms.org">Write</a>
     </nav>
   </header>
   <main id="view"></main>
@@ -74,7 +74,7 @@ const PROJECTS = [
 const GALLERY = [{% for f in site.static_files %}{% if f.path contains '/images/gallery/' %}{% assign ext = f.extname | downcase %}{% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.gif' or ext == '.webp' %}
   { caption: {{ f.basename | replace: '-', ' ' | jsonify }}, src: {{ f.path | relative_url | url_encode | replace: '%2F', '/' | replace: '+', '%20' | jsonify }} },{% endif %}{% endif %}{% endfor %}
 ];
-const ABOUT = `<p>Hi, I'm Ta-seen. I like engineering, code and writing down ideas before they escape.</p>
+const ABOUT = `<p>Hi, I'm Ta-Seen. I like art, code and writing down ideas before they escape.</p>
 <p>This is my quiet corner of the internet: part journal, part workshop, part bad jokes.</p>`;
 /* ========= END OF CONTENT ========= */
 
