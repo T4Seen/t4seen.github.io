@@ -8,71 +8,79 @@
 <title>Ta-seen's Logs</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--d1:#9fdcff;--d2:#e8fbff;--bub:rgba(255,255,255,.7);--screen:rgba(255,255,255,.9);--ink:#0f3556;--accent:#d6247f;--line:#2d86b8;--glow:rgba(60,170,255,.45);
---t1:#a9ecff;--t2:#2aa6e6;--t3:#1b8fd0;--t4:#66d3f7;--b1:#fff;--b2:#c6ecff;--b3:#8fd6f7;--b4:#d6f5ff;--on1:#ffa6d5;--on2:#e0368f;--on3:#ff6fb8;--onink:#fff;--box:rgba(230,248,255,.9);color-scheme:light}
-:root[data-theme="dark"]{--d1:#2c1570;--d2:#0a0720;--bub:rgba(150,120,255,.22);--screen:rgba(27,17,74,.93);--ink:#efe9ff;--accent:#5ff3ff;--line:#8a6bff;--glow:rgba(130,90,255,.6);
---t1:#b79dff;--t2:#5a37d6;--t3:#4727b8;--t4:#7d5cf5;--b1:#5a49b5;--b2:#3b2b8c;--b3:#281c66;--b4:#44359d;--on1:#b8fbff;--on2:#2fd8e8;--on3:#6af5ff;--onink:#0a0720;--box:rgba(48,33,120,.85);color-scheme:dark}
+:root{--sky1:#5fb8ff;--sky2:#e2f6ff;--cloud:rgba(255,255,255,.9);--frame:#2f6df0;--panel:#d4efff;--grid:rgba(47,109,240,.16);--ink:#12306e;--accent:#0a5adf;--hero1:#eaffb0;--hero2:#b5ea4a;--card:rgba(255,255,255,.6);--ba:#2f6df0;--bb:#6fc3ff;--bc:#b9f04f;--btntxt:#12306e;color-scheme:light}
+:root[data-theme="dark"]{--sky1:#0a0e36;--sky2:#2b1f7c;--cloud:rgba(255,255,255,.85);--frame:#5b8cff;--panel:#122060;--grid:rgba(130,170,255,.2);--ink:#e6efff;--accent:#a8ff5e;--hero1:#1f5a30;--hero2:#0e3322;--card:rgba(0,0,0,.28);--ba:#1a1f7a;--bb:#5b3df0;--bc:#32c4ff;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;padding:14px;color:var(--ink);font:15px/1.7 Verdana,Tahoma,sans-serif;min-height:100vh;
-background:radial-gradient(circle at 12% 18%,var(--bub) 0 70px,transparent 72px),radial-gradient(circle at 88% 30%,var(--bub) 0 110px,transparent 112px),radial-gradient(circle at 20% 85%,var(--bub) 0 50px,transparent 52px),radial-gradient(circle at 80% 88%,var(--bub) 0 80px,transparent 82px),linear-gradient(var(--d1),var(--d2)) fixed}
-.window{max-width:780px;margin:0 auto;background:var(--screen);border:3px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 0 34px var(--glow),0 8px 0 rgba(0,0,0,.12)}
-.titlebar{display:flex;align-items:center;gap:10px;padding:8px 14px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);font-weight:bold;
-background:linear-gradient(var(--t1),var(--t2) 50%,var(--t3) 51%,var(--t4))}
-.titlebar>span:nth-child(2){flex:1;text-align:center}
-.dots{display:flex;gap:6px}.dots i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd36b 45%,#ff8a3d);border:1px solid rgba(0,0,0,.35)}
-.dots i:nth-child(2){background:radial-gradient(circle at 35% 30%,#fff,#9dffa8 45%,#2fc25a)}.dots i:nth-child(3){background:radial-gradient(circle at 35% 30%,#fff,#ff9db8 45%,#e0366a)}
-.marquee{overflow:hidden;white-space:nowrap;border-bottom:2px dotted var(--line);background:var(--box);font-size:13px}
-.marquee span{display:inline-block;padding-left:100%;animation:slide 24s linear infinite}
+body{margin:0;padding:12px;color:var(--ink);font:14px/1.7 Verdana,Tahoma,sans-serif;min-height:100vh;
+background:radial-gradient(ellipse 260px 70px at 15% 12%,var(--cloud),transparent),radial-gradient(ellipse 340px 90px at 85% 30%,var(--cloud),transparent),radial-gradient(ellipse 280px 70px at 30% 75%,var(--cloud),transparent),radial-gradient(ellipse 300px 80px at 90% 90%,var(--cloud),transparent),linear-gradient(var(--sky1),var(--sky2)) fixed}
+:root[data-theme="dark"] body{background:radial-gradient(1.5px 1.5px at 40px 60px,#fff,transparent),radial-gradient(1px 1px at 130px 120px,#fff,transparent),radial-gradient(1.5px 1.5px at 200px 30px,#cfe,transparent),linear-gradient(var(--sky1),var(--sky2)) fixed;background-size:230px 160px,230px 160px,230px 160px,auto}
+.wrap{max-width:1000px;margin:0 auto}
+.frame,.banner,.strip,.bar,.side,.panel{border:3px solid var(--frame);border-radius:12px;box-shadow:inset 0 0 0 2px #fff,0 3px 0 rgba(0,0,0,.18)}
+.banner{height:190px;display:flex;align-items:center;padding:0 26px;overflow:hidden;margin-bottom:8px;background-image:var(--banner,none),repeating-radial-gradient(circle at 80% 50%,rgba(255,255,255,.3) 0 6px,transparent 6px 28px),linear-gradient(120deg,var(--ba),var(--bb) 60%,var(--bc));background-size:cover}
+.logo{font:italic 600 clamp(2rem,9vw,4.2rem)/.95 Fredoka,Verdana,sans-serif;color:#fff;-webkit-text-stroke:9px #1d4fd6;paint-order:stroke fill;text-shadow:5px 5px 0 #0b2f94;transform:skew(-6deg) rotate(-2deg)}
+.banner p{margin:10px 0 0 4px;color:#fff;text-shadow:0 1px 3px #0b2f94;font-weight:bold}
+.strip{overflow:hidden;white-space:nowrap;margin-bottom:8px;color:#12306e;font-size:13px;background:linear-gradient(#f4ffd0,#b9f04f 50%,#9ddc34 51%,#c9f77a)}
+.strip span{display:inline-block;padding-left:100%;animation:slide 26s linear infinite}
 @keyframes slide{to{transform:translateX(-100%)}}
-@media(prefers-reduced-motion:reduce){.marquee span{animation:none;padding-left:10px}}
-main,header,footer{padding:0 22px}
-h1,h2,h3,summary strong{font-family:Fredoka,Verdana,sans-serif;font-weight:600;line-height:1.15}
-h1{font-size:clamp(2.2rem,9vw,3.6rem);margin:18px 0 4px;background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:1.9rem;margin:24px 0 8px;color:var(--accent)}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-a{color:var(--accent)}
-button,nav a,input{font:inherit;color:var(--ink)}
-button,nav a{cursor:pointer;text-decoration:none;padding:3px 16px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(var(--b1),var(--b2) 50%,var(--b3) 51%,var(--b4));box-shadow:0 2px 3px rgba(0,0,0,.25)}
-button:hover,nav a:hover{filter:brightness(1.08)}
+@media(prefers-reduced-motion:reduce){.strip span{animation:none;padding-left:10px}}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 12px;margin-bottom:8px;background:linear-gradient(#bfe3ff,#6fb4ff 50%,#4f9cff 51%,#8cc8ff)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button,nav a{font:inherit;color:var(--btntxt);cursor:pointer;text-decoration:none;padding:2px 14px;border-radius:8px;border:2px solid #3f9d1d;background:linear-gradient(#f4ffd0,#b9f04f 50%,#8fd62a 51%,#c9f77a);box-shadow:0 2px 3px rgba(0,0,0,.25)}
+button:hover,nav a:hover{filter:brightness(1.07)}
 button:active{transform:translateY(2px);box-shadow:none}
-nav a[aria-current],button[aria-pressed="true"]{color:var(--onink);text-shadow:0 1px 1px rgba(0,0,0,.3);background:linear-gradient(var(--on1),var(--on3) 50%,var(--on2) 51%,var(--on3))}
-input{padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--box)}
+nav a[aria-current],button[aria-pressed="true"]{color:#fff;border-color:#103fae;text-shadow:0 1px 1px rgba(0,0,0,.4);background:linear-gradient(#8fc4ff,#3b83ff 50%,#1f63e0 51%,#4f98ff)}
+.layout{display:grid;grid-template-columns:170px 1fr 200px;gap:8px;align-items:start}
+.side{background-color:var(--panel);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px;overflow:hidden}
+.sidehead{margin:0;padding:4px 10px;color:#fff;font:600 1.15rem Fredoka,Verdana,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.4);background:linear-gradient(#8fc4ff,#3b83ff 50%,#1f63e0 51%,#4f98ff)}
+.sidebody{padding:8px 10px;font-size:12px}
+.panel{padding:18px 20px;min-height:340px;background:linear-gradient(var(--hero1),var(--hero2));outline:2px dotted #fff;outline-offset:-9px}
+h1,h2,h3,summary strong{font-family:Fredoka,Verdana,sans-serif;font-weight:600;line-height:1.15}
+h2{font-size:1.8rem;margin:4px 0 8px;color:var(--accent)}
+a{color:var(--accent)}
+input{font:inherit;color:var(--ink);padding:6px 12px;border:2px solid var(--frame);border-radius:10px;background:var(--card)}
 input[type=text],input[type=search]{width:100%}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-details{background:var(--box);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:12px 0}
+details,.box{background:var(--card);border:2px solid var(--frame);border-radius:10px;padding:10px 14px;margin:12px 0}
 summary{cursor:pointer}
-summary strong{font-size:1.4rem}
+summary strong{font-size:1.35rem}
 small{display:block;opacity:.8}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.box{background:var(--box);border:2px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .grid .box{margin:0}
 .box h3{margin:0 0 4px;color:var(--accent)}
-.pic{aspect-ratio:4/3;display:grid;place-items:center;background:var(--b4);width:100%;object-fit:cover;border-radius:10px}
+.pic{aspect-ratio:4/3;display:grid;place-items:center;background:var(--panel);width:100%;object-fit:cover;border-radius:8px}
 ul{padding:0;margin:0;list-style:none}
 li{display:flex;gap:10px;align-items:center;padding:4px 0}
 li span{flex:1;overflow-wrap:anywhere}
-.news li{display:block}
+.plain li{display:block;padding:3px 0}
 .done{text-decoration:line-through;opacity:.6}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.badge{font-size:11px;padding:1px 8px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(var(--b1),var(--b3))}
-footer{padding-top:20px;padding-bottom:16px;text-align:center}
+table{width:100%;text-align:center;font-size:11px;border-collapse:collapse}
+caption{font-weight:bold;padding-bottom:2px}
+td.today{background:var(--hero2);color:#12306e;font-weight:bold;border-radius:50%}
+footer{margin-top:8px;padding:10px;text-align:center;font-size:12px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}
+.badge{font-size:11px;padding:1px 8px;border:1px solid var(--frame);background:linear-gradient(#fff,#bfe3ff);color:#12306e}
 img{max-width:100%;height:auto}
-pre{overflow-x:auto;border:2px solid var(--line);border-radius:10px;padding:10px}
+pre{overflow-x:auto;border:2px solid var(--frame);border-radius:8px;padding:10px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.panel{order:-1}}
 </style>
 </head>
 <body>
-<div class="window">
-  <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span><span>✧ taseen_logs.exe ✧</span><button id="theme">Dark mode</button></div>
-  <div class="marquee"><span>✧ welcome to ta-seen's logs ✧ best viewed with a cup of tea ✧ now with 100% more nerdy stuff ✧ please enjoy the bad jokes ✧</span></div>
-  <header>
-    <h1>Ta-seen's Logs</h1>
-    <p>Hiii! Welcome to my corner of the web ✧♡(◕‿◕✿) Thoughts, hobbies and nerdy experiments. No algorithm, just me.</p>
+<div class="wrap">
+  <div class="banner"><div><div class="logo">TA-SEEN'S<br>LOGS</div><p>✧ thoughts, hobbies &amp; nerdy experiments ✧</p></div></div>
+  <div class="strip"><span>Hiii! Welcome to my corner of the web ✧♡(◕‿◕✿) ✧ best viewed with a cup of tea ✧ now with 100% more nerdy stuff ✧ please enjoy the bad jokes ✧</span></div>
+  <header class="bar">
     <nav>
-      <a href="#home">Home</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#todo">To-do</a><a href="#about">About</a>
+      <a href="#home">Home</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#todo">To-do</a><a href="#about">About</a><a href="https://app.pagescms.org">Write</a>
     </nav>
+    <button id="theme">Dark mode</button>
   </header>
-  <main id="view"></main>
-  <footer><div class="badges" style="justify-content:center"><span class="badge">Made on GitHub Pages</span><span class="badge">Best viewed in any browser</span><span class="badge">No cookies, no ads</span></div><small>✧ made with love, bad jokes and a free GitHub account ✧</small></footer>
+  <div class="layout">
+    <aside class="side"><h3 class="sidehead">◎ Launch pad</h3><div class="sidebody"><p style="margin-top:0"><b>Currently</b></p><ul id="status" class="plain"></ul></div></aside>
+    <main id="view" class="panel"></main>
+    <aside class="side"><h3 class="sidehead">Changelog...</h3><div class="sidebody"><ul id="news" class="plain"></ul></div>
+      <h3 class="sidehead">Calendar</h3><div class="sidebody"><table id="cal"></table></div></aside>
+  </div>
+  <footer><div class="badges"><span class="badge">Made on GitHub Pages</span><span class="badge">Best viewed in any browser</span><span class="badge">No cookies, no ads</span></div>✧ made with love, bad jokes and a free GitHub account ✧</footer>
 </div>
 
 <script>
@@ -90,6 +98,8 @@ const UPDATES = [
   "12/19/26 : site has launched! Added search and dark mode",
   "12/19/26 : the to-do list now exists (and is private to your browser)"
 ];
+// The "Currently" box in the left sidebar
+const STATUS = [["building","a very questionable robot"],["reading","something nerdy"],["mood","caffeinated"]];
 // Gallery photos come from images/gallery
 const GALLERY = [{% for f in site.static_files %}{% if f.path contains '/images/gallery/' %}{% assign ext = f.extname | downcase %}{% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.gif' or ext == '.webp' %}
   { caption: {{ f.basename | replace: '-', ' ' | jsonify }}, src: {{ f.path | relative_url | url_encode | replace: '%2F', '/' | replace: '+', '%20' | jsonify }} },{% endif %}{% endif %}{% endfor %}
@@ -102,6 +112,19 @@ const view = document.getElementById("view");
 const $ = id => document.getElementById(id);
 const load = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+$("news").innerHTML = UPDATES.map(u => `<li>${u}</li>`).join("");
+$("status").innerHTML = STATUS.map(([k, v]) => `<li><b>${k}:</b> ${v}</li>`).join("");
+(function(){
+  const d = new Date(), y = d.getFullYear(), m = d.getMonth(), lead = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
+  let h = `<caption>${d.toLocaleString("en", {month:"long"})} ${y}</caption><tr>${"SMTWTFS".split("").map(c => `<th>${c}</th>`).join("")}</tr><tr>`;
+  for (let i = 0; i < lead; i++) h += "<td></td>";
+  for (let day = 1; day <= n; day++) {
+    if ((lead + day - 1) % 7 === 0 && day > 1) h += "</tr><tr>";
+    h += `<td${day === d.getDate() ? ' class="today"' : ""}>${day}</td>`;
+  }
+  $("cal").innerHTML = h + "</tr>";
+})();
 
 // Theme
 function setTheme(t){
@@ -116,10 +139,9 @@ $("theme").onclick = () => {
 
 // Home: search + tag filter
 let tag = "all";
-const news = () => `<div class="box"><h3>✧ What's new ✧</h3><ul class="news">${UPDATES.map(u => `<li>${u}</li>`).join("")}</ul></div>`;
 function home(){
   const tags = ["all", ...new Set(POSTS.flatMap(p => p.tags))];
-  view.innerHTML = `${news()}<input id="search" type="search" placeholder="Search the logs..." aria-label="Search posts">
+  view.innerHTML = `<input id="search" type="search" placeholder="Search the logs..." aria-label="Search posts">
     <nav>${tags.map(t => `<button data-tag="${t}" aria-pressed="${t===tag}">${t}</button>`).join("")}</nav>
     <div id="posts"></div>`;
   const list = () => {
