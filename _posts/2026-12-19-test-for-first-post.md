@@ -1,5 +1,7 @@
 ---
 title: "TEST FOR FIRST POST "
+tags:
+  - journal
 ---
 ### testing testing
 
