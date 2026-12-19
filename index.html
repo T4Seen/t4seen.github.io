@@ -5,59 +5,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ta-Seen's Logs</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+<title>Ta-seen's Logs</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--desk:#c9c0a6;--screen:#f1ecda;--ink:#28251d;--accent:#1d5b84;--bar:#ded5bb;color-scheme:light}
-:root[data-theme="dark"]{--desk:#120e08;--screen:#1f180c;--ink:#ffc96b;--accent:#8ed6c9;--bar:#33270f;color-scheme:dark}
+:root{--d1:#9fdcff;--d2:#e8fbff;--bub:rgba(255,255,255,.7);--screen:rgba(255,255,255,.9);--ink:#0f3556;--accent:#d6247f;--line:#2d86b8;--glow:rgba(60,170,255,.45);
+--t1:#a9ecff;--t2:#2aa6e6;--t3:#1b8fd0;--t4:#66d3f7;--b1:#fff;--b2:#c6ecff;--b3:#8fd6f7;--b4:#d6f5ff;--on1:#ffa6d5;--on2:#e0368f;--on3:#ff6fb8;--onink:#fff;--box:rgba(230,248,255,.9);color-scheme:light}
+:root[data-theme="dark"]{--d1:#2c1570;--d2:#0a0720;--bub:rgba(150,120,255,.22);--screen:rgba(27,17,74,.93);--ink:#efe9ff;--accent:#5ff3ff;--line:#8a6bff;--glow:rgba(130,90,255,.6);
+--t1:#b79dff;--t2:#5a37d6;--t3:#4727b8;--t4:#7d5cf5;--b1:#5a49b5;--b2:#3b2b8c;--b3:#281c66;--b4:#44359d;--on1:#b8fbff;--on2:#2fd8e8;--on3:#6af5ff;--onink:#0a0720;--box:rgba(48,33,120,.85);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;padding:16px;background:var(--desk);color:var(--ink);font:15px/1.7 "IBM Plex Mono",monospace}
-.window{max-width:760px;margin:0 auto;background:var(--screen);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
-.titlebar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;background:var(--bar);border-bottom:2px solid var(--ink)}
-main,header,footer{padding:0 20px}
-h1,h2,summary strong{font-family:VT323,monospace;font-weight:400;line-height:1.1}
-h1{font-size:clamp(2.6rem,10vw,4rem);margin:20px 0 0}
-h2{font-size:2rem;margin:24px 0 8px}
-h1::after{content:"█";animation:blink 1.2s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){h1::after{animation:none}}
+body{margin:0;padding:14px;color:var(--ink);font:15px/1.7 Verdana,Tahoma,sans-serif;min-height:100vh;
+background:radial-gradient(circle at 12% 18%,var(--bub) 0 70px,transparent 72px),radial-gradient(circle at 88% 30%,var(--bub) 0 110px,transparent 112px),radial-gradient(circle at 20% 85%,var(--bub) 0 50px,transparent 52px),radial-gradient(circle at 80% 88%,var(--bub) 0 80px,transparent 82px),linear-gradient(var(--d1),var(--d2)) fixed}
+.window{max-width:780px;margin:0 auto;background:var(--screen);border:3px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 0 34px var(--glow),0 8px 0 rgba(0,0,0,.12)}
+.titlebar{display:flex;align-items:center;gap:10px;padding:8px 14px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);font-weight:bold;
+background:linear-gradient(var(--t1),var(--t2) 50%,var(--t3) 51%,var(--t4))}
+.titlebar>span:nth-child(2){flex:1;text-align:center}
+.dots{display:flex;gap:6px}.dots i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd36b 45%,#ff8a3d);border:1px solid rgba(0,0,0,.35)}
+.dots i:nth-child(2){background:radial-gradient(circle at 35% 30%,#fff,#9dffa8 45%,#2fc25a)}.dots i:nth-child(3){background:radial-gradient(circle at 35% 30%,#fff,#ff9db8 45%,#e0366a)}
+.marquee{overflow:hidden;white-space:nowrap;border-bottom:2px dotted var(--line);background:var(--box);font-size:13px}
+.marquee span{display:inline-block;padding-left:100%;animation:slide 24s linear infinite}
+@keyframes slide{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.marquee span{animation:none;padding-left:10px}}
+main,header,footer{padding:0 22px}
+h1,h2,h3,summary strong{font-family:Fredoka,Verdana,sans-serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);margin:18px 0 4px;background:linear-gradient(90deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.9rem;margin:24px 0 8px;color:var(--accent)}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 a{color:var(--accent)}
-button,nav a,input{font:inherit;color:var(--ink);background:var(--screen);border:2px solid var(--ink);padding:4px 10px;text-decoration:none}
-button,nav a{cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
-button:active{transform:translate(2px,2px);box-shadow:none}
-nav a[aria-current],button[aria-pressed="true"]{background:var(--ink);color:var(--screen)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button,nav a,input{font:inherit;color:var(--ink)}
+button,nav a{cursor:pointer;text-decoration:none;padding:3px 16px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(var(--b1),var(--b2) 50%,var(--b3) 51%,var(--b4));box-shadow:0 2px 3px rgba(0,0,0,.25)}
+button:hover,nav a:hover{filter:brightness(1.08)}
+button:active{transform:translateY(2px);box-shadow:none}
+nav a[aria-current],button[aria-pressed="true"]{color:var(--onink);text-shadow:0 1px 1px rgba(0,0,0,.3);background:linear-gradient(var(--on1),var(--on3) 50%,var(--on2) 51%,var(--on3))}
+input{padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--box)}
 input[type=text],input[type=search]{width:100%}
-details{border-bottom:2px dashed var(--ink);padding:10px 0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+details{background:var(--box);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:12px 0}
 summary{cursor:pointer}
-summary strong{font-size:1.6rem}
-small{display:block}
+summary strong{font-size:1.4rem}
+small{display:block;opacity:.8}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.box{border:2px solid var(--ink);padding:12px}
-.box h3{margin:0}
-.pic{aspect-ratio:4/3;display:grid;place-items:center;background:var(--bar);width:100%;object-fit:cover}
+.box{background:var(--box);border:2px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.grid .box{margin:0}
+.box h3{margin:0 0 4px;color:var(--accent)}
+.pic{aspect-ratio:4/3;display:grid;place-items:center;background:var(--b4);width:100%;object-fit:cover;border-radius:10px}
+ul{padding:0;margin:0;list-style:none}
 li{display:flex;gap:10px;align-items:center;padding:4px 0}
 li span{flex:1;overflow-wrap:anywhere}
+.news li{display:block}
 .done{text-decoration:line-through;opacity:.6}
-ul{padding:0}
-footer{padding-top:24px;padding-bottom:16px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.badge{font-size:11px;padding:1px 8px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(var(--b1),var(--b3))}
+footer{padding-top:20px;padding-bottom:16px;text-align:center}
 img{max-width:100%;height:auto}
-pre{overflow-x:auto;border:2px solid var(--ink);padding:10px}
+pre{overflow-x:auto;border:2px solid var(--line);border-radius:10px;padding:10px}
 </style>
 </head>
 <body>
 <div class="window">
-  <div class="titlebar"><span>C:\TASEEN\LOGS</span><button id="theme">Dark mode</button></div>
+  <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span><span>✧ taseen_logs.exe ✧</span><button id="theme">Dark mode</button></div>
+  <div class="marquee"><span>✧ welcome to ta-seen's logs ✧ best viewed with a cup of tea ✧ now with 100% more nerdy stuff ✧ please enjoy the bad jokes ✧</span></div>
   <header>
-    <h1>Ta-Seen's Logs</h1>
-    <p>Thoughts, hobbies and experiments. No algorithm, just me.</p>
+    <h1>Ta-seen's Logs</h1>
+    <p>Hiii! Welcome to my corner of the web ✧♡(◕‿◕✿) Thoughts, hobbies and nerdy experiments. No algorithm, just me.</p>
     <nav>
-      <a href="#home">Home</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#todo">To-do</a><a href="#about">About</a><a href="https://app.pagescms.org/github/T4Seen/t4seen.github.io/main">Write</a>
+      <a href="#home">Home</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#todo">To-do</a><a href="#about">About</a>
     </nav>
   </header>
   <main id="view"></main>
-  <footer><small>Running on coffee-free, student-grade hardware.</small></footer>
+  <footer><div class="badges" style="justify-content:center"><span class="badge">Made on GitHub Pages</span><span class="badge">Best viewed in any browser</span><span class="badge">No cookies, no ads</span></div><small>✧ made with love, bad jokes and a free GitHub account ✧</small></footer>
 </div>
 
 <script>
@@ -70,11 +85,16 @@ const PROJECTS = [
   { name:"This website", about:"A retro log built with plain HTML, CSS and JavaScript." },
   { name:"Mystery machine", about:"Placeholder for your next engineering build." }
 ];
+// Shown in the "What's new" box on the home page. Newest first.
+const UPDATES = [
+  "12/19/26 : site has launched! Added search and dark mode",
+  "12/19/26 : the to-do list now exists (and is private to your browser)"
+];
 // Gallery photos come from images/gallery
 const GALLERY = [{% for f in site.static_files %}{% if f.path contains '/images/gallery/' %}{% assign ext = f.extname | downcase %}{% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.gif' or ext == '.webp' %}
   { caption: {{ f.basename | replace: '-', ' ' | jsonify }}, src: {{ f.path | relative_url | url_encode | replace: '%2F', '/' | replace: '+', '%20' | jsonify }} },{% endif %}{% endif %}{% endfor %}
 ];
-const ABOUT = `<p>Hi, I'm Ta-Seen. I like art, code and writing down ideas before they escape.</p>
+const ABOUT = `<p>Hi, I'm Ta-seen. I like engineering, code and writing down ideas before they escape.</p>
 <p>This is my quiet corner of the internet: part journal, part workshop, part bad jokes.</p>`;
 /* ========= END OF CONTENT ========= */
 
@@ -96,9 +116,10 @@ $("theme").onclick = () => {
 
 // Home: search + tag filter
 let tag = "all";
+const news = () => `<div class="box"><h3>✧ What's new ✧</h3><ul class="news">${UPDATES.map(u => `<li>${u}</li>`).join("")}</ul></div>`;
 function home(){
   const tags = ["all", ...new Set(POSTS.flatMap(p => p.tags))];
-  view.innerHTML = `<input id="search" type="search" placeholder="Search the logs..." aria-label="Search posts">
+  view.innerHTML = `${news()}<input id="search" type="search" placeholder="Search the logs..." aria-label="Search posts">
     <nav>${tags.map(t => `<button data-tag="${t}" aria-pressed="${t===tag}">${t}</button>`).join("")}</nav>
     <div id="posts"></div>`;
   const list = () => {
